@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:#1a1a1a;overflow-x:hidden}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 40px 60px;max-width:680px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#f0faf5;color:#0F6E56;font-size:12px;font-weight:500;padding:6px 14px;border-radius:100px;border:0.5px solid #9FE1CB;margin-bottom:32px;width:fit-content}
+.dot{width:6px;height:6px;background:#1D9E75;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+h1{font-family:'DM Serif Display',serif;font-size:52px;line-height:1.1;color:#1a1a1a;margin-bottom:24px;font-weight:400}
+h1 em{font-style:italic;color:#1D9E75}
+.subtitle{font-size:18px;color:#666;line-height:1.6;margin-bottom:40px;font-weight:300;max-width:480px}
+.cta-row{display:flex;align-items:center;gap:16px;margin-bottom:64px}
+.btn-primary{background:#1a1a1a;color:#fff;padding:14px 28px;border-radius:100px;font-size:15px;font-weight:500;text-decoration:none;transition:transform 0.15s,background 0.15s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:#333;transform:translateY(-1px)}
+.btn-secondary{color:#666;font-size:14px;text-decoration:none;font-weight:400;cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif}
+.preview{background:#f8f8f6;border-radius:20px;padding:24px;border:0.5px solid #e8e8e4}
+.chat-bubble{margin-bottom:12px;display:flex;flex-direction:column}
+.chat-bubble.user{align-items:flex-end}
+.chat-bubble.bot{align-items:flex-start}
+.bubble{padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.5;max-width:85%}
+.bubble.user{background:#1a1a1a;color:#fff;border-bottom-right-radius:4px}
+.bubble.bot{background:#fff;color:#1a1a1a;border:0.5px solid #e8e8e4;border-bottom-left-radius:4px}
+.bubble-name{font-size:11px;color:#999;margin-bottom:4px;font-weight:500;letter-spacing:0.02em}
+.section{padding:80px 40px;max-width:680px;margin:0 auto}
+.section-label{font-size:11px;font-weight:500;letter-spacing:0.1em;color:#999;text-transform:uppercase;margin-bottom:40px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#e8e8e4;border:0.5px solid #e8e8e4;border-radius:16px;overflow:hidden;margin-bottom:80px}
+.feature{background:#fff;padding:28px 24px}
+.feature-icon{font-size:20px;margin-bottom:12px}
+.feature-title{font-size:15px;font-weight:500;margin-bottom:6px;color:#1a1a1a}
+.feature-desc{font-size:13px;color:#888;line-height:1.6;font-weight:300}
+.uses-section{padding:80px 40px;max-width:680px;margin:0 auto}
+.uses-intro{font-family:'DM Serif Display',serif;font-size:36px;line-height:1.2;margin-bottom:16px;font-weight:400}
+.uses-intro em{font-style:italic;color:#1D9E75}
+.uses-subtitle{font-size:16px;color:#888;margin-bottom:48px;font-weight:300;line-height:1.6}
+.uses-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:48px}
+.use-card{background:#f8f8f6;border-radius:14px;padding:18px 20px;border:0.5px solid #e8e8e4;cursor:pointer;transition:border-color 0.15s,background 0.15s}
+.use-card:hover{background:#f0faf5;border-color:#9FE1CB}
+.use-tag{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#1D9E75;margin-bottom:8px}
+.use-title{font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:4px}
+.use-example{font-size:12px;color:#999;font-weight:300;line-height:1.5;font-style:italic}
+.pricing{background:#f8f8f6;border-radius:20px;padding:40px;border:0.5px solid #e8e8e4;text-align:center;margin-bottom:80px}
+.price-trial{font-size:13px;color:#1D9E75;font-weight:500;margin-bottom:8px}
+.price-amount{font-family:'DM Serif Display',serif;font-size:48px;color:#1a1a1a;margin-bottom:4px}
+.price-period{font-size:14px;color:#888;margin-bottom:32px}
+.price-features{list-style:none;margin-bottom:32px;text-align:left;display:inline-block}
+.price-features li{font-size:14px;color:#555;padding:6px 0;display:flex;align-items:center;gap:10px;font-weight:300}
+.check{width:16px;height:16px;background:#e8f7f0;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.check::after{content:'';width:6px;height:4px;border-left:1.5px solid #1D9E75;border-bottom:1.5px solid #1D9E75;transform:rotate(-45deg) translateY(-1px)}
+.footer{padding:40px;text-align:center;border-top:0.5px solid #e8e8e4;max-width:680px;margin:0 auto}
+.footer-text{font-size:13px;color:#aaa;font-weight:300}
+.divider{height:0.5px;background:#e8e8e4;margin:0 40px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge"><span class="dot"></span> Now in early access</div>
+  <h1>Your AI assistant,<br>delivered to <em>WhatsApp</em></h1>
+  <p class="subtitle">DailyDrop sends you personalised messages on your schedule — motivation, trivia, reminders, learning. Just tell it what you want and when.</p>
+  <div class="cta-row">
+    <button class="btn-primary" onclick="document.getElementById('pricing-section').scrollIntoView({behavior:'smooth'})">Start free trial</button>
+    <button class="btn-secondary" onclick="document.getElementById('uses-section').scrollIntoView({behavior:'smooth'})">See what it can do ↓</button>
+  </div>
+  <div class="preview">
+    <div class="chat-bubble user">
+      <div class="bubble-name">You</div>
+      <div class="bubble user">Send me motivation every morning at 7am</div>
+    </div>
+    <div class="chat-bubble bot">
+      <div class="bubble-name">Sunny · DailyDrop</div>
+      <div class="bubble bot">Done! I'll send that every day at 7:00am 🌅</div>
+    </div>
+    <div style="height:16px"></div>
+    <div class="chat-bubble bot">
+      <div class="bubble-name">Sunny · DailyDrop · 7:00am</div>
+      <div class="bubble bot">Hey! Happy Monday — this week is yours. You've already done the hardest part just by showing up. Go get it 🌟</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="uses-section" id="uses-section">
+  <div class="section-label">Use cases</div>
+  <div class="uses-intro">Tell it anything.<br><em>It just handles it.</em></div>
+  <p class="uses-subtitle">There's no fixed menu. If you can describe it in plain English, Sunny can send it. Here are just a few ideas to get you started.</p>
+  <div class="uses-grid">
+    <div class="use-card"><div class="use-tag">Motivation</div><div class="use-title">Daily motivational quote</div><div class="use-example">"Send me an uplifting quote every morning at 7am"</div></div>
+    <div class="use-card"><div class="use-tag">Learning</div><div class="use-title">New vocab word every day</div><div class="use-example">"Teach me a new English word and its meaning at 8am daily"</div></div>
+    <div class="use-card"><div class="use-tag">Games</div><div class="use-title">Daily Wordle-style game</div><div class="use-example">"Send me a word guessing game every morning at 6:30am"</div></div>
+    <div class="use-card"><div class="use-tag">Faith</div><div class="use-title">Daily prayer or Bible verse</div><div class="use-example">"Send me a Bible verse with a short reflection every morning"</div></div>
+    <div class="use-card"><div class="use-tag">Reminders</div><div class="use-title">Grocery run reminder</div><div class="use-example">"Remind me to go to the supermarket every Saturday at 10am"</div></div>
+    <div class="use-card"><div class="use-tag">Reminders</div><div class="use-title">Personal appointments</div><div class="use-example">"Remind me to meet Wendy for dinner this Friday at 5pm"</div></div>
+    <div class="use-card"><div class="use-tag">Trivia</div><div class="use-title">Premier League quiz</div><div class="use-example">"Quiz me on football trivia every weekday at 6:30am"</div></div>
+    <div class="use-card"><div class="use-tag">Health</div><div class="use-title">Drink water reminder</div><div class="use-example">"Remind me to drink water every 2 hours during the day"</div></div>
+    <div class="use-card"><div class="use-tag">Language</div><div class="use-title">Learn Spanish daily</div><div class="use-example">"Send me a Spanish phrase with pronunciation every morning"</div></div>
+    <div class="use-card"><div class="use-tag">Finance</div><div class="use-title">Morning market summary</div><div class="use-example">"Give me a quick stock market summary every weekday at 8am"</div></div>
+    <div class="use-card"><div class="use-tag">Fitness</div><div class="use-title">Daily workout tip</div><div class="use-example">"Send me a gym tip or exercise idea every morning at 6am"</div></div>
+    <div class="use-card"><div class="use-tag">Fun</div><div class="use-title">Random fun fact</div><div class="use-example">"Send me a fascinating fun fact every day at lunch"</div></div>
+    <div class="use-card"><div class="use-tag">Mindfulness</div><div class="use-title">Evening wind-down</div><div class="use-example">"Send me a calming reflection every night at 9:30pm"</div></div>
+    <div class="use-card"><div class="use-tag">Study</div><div class="use-title">Exam prep questions</div><div class="use-example">"Quiz me on biology every weekday at 7pm while I'm studying"</div></div>
+    <div class="use-card"><div class="use-tag">News</div><div class="use-title">Morning news digest</div><div class="use-example">"Give me a short friendly news summary every morning at 8am"</div></div>
+    <div class="use-card"><div class="use-tag">Food</div><div class="use-title">Daily recipe idea</div><div class="use-example">"Send me a quick easy recipe idea every Sunday at 11am"</div></div>
+    <div class="use-card"><div class="use-tag">Coding</div><div class="use-title">Daily coding challenge</div><div class="use-example">"Send me a beginner coding challenge every morning at 9am"</div></div>
+    <div class="use-card"><div class="use-tag">Gratitude</div><div class="use-title">Gratitude prompt</div><div class="use-example">"Ask me what I'm grateful for every evening at 8pm"</div></div>
+    <div class="use-card"><div class="use-tag">History</div><div class="use-title">On this day in history</div><div class="use-example">"Tell me something that happened on this day in history every morning"</div></div>
+    <div class="use-card"><div class="use-tag">Jokes</div><div class="use-title">Daily joke</div><div class="use-example">"Send me a genuinely funny joke every morning to start my day"</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+  <div class="section-label">How it works</div>
+  <div class="features">
+    <div class="feature"><div class="feature-icon">⏰</div><div class="feature-title">Any schedule</div><div class="feature-desc">Daily, weekdays, once a week, every hour — just say it in plain English</div></div>
+    <div class="feature"><div class="feature-icon">🧠</div><div class="feature-title">Actually intelligent</div><div class="feature-desc">Powered by GPT-4. Understands context, never robotic or templated</div></div>
+    <div class="feature"><div class="feature-icon">💬</div><div class="feature-title">Chat anytime</div><div class="feature-desc">Ask it anything between scheduled messages. It's always there</div></div>
+    <div class="feature"><div class="feature-icon">✨</div><div class="feature-title">Fully custom</div><div class="feature-desc">If you can describe it in English, Sunny can send it</div></div>
+  </div>
+</div>
+
+<div class="section" id="pricing-section">
+  <div class="section-label">Pricing</div>
+  <div class="pricing">
+    <div class="price-trial">7 days free, no card needed</div>
+    <div class="price-amount">$8</div>
+    <div class="price-period">per month after trial</div>
+    <ul class="price-features">
+      <li><span class="check"></span> Unlimited scheduled messages</li>
+      <li><span class="check"></span> Chat with Sunny anytime</li>
+      <li><span class="check"></span> Any schedule you can describe</li>
+      <li><span class="check"></span> GPT-4 powered responses</li>
+      <li><span class="check"></span> Cancel anytime</li>
+    </ul>
+    <button class="btn-primary" style="width:100%;padding:16px;border-radius:12px;font-size:16px">Start your free trial</button>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-text">DailyDrop · Made in Singapore · hello@dailydrop.app</div>
+</div>
+
+</body>
+</html>
